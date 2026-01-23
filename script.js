@@ -234,7 +234,7 @@ function mapToTone(results) {
     if (Math.abs(lastLeftWristX - leftWrist.x) > 0.08 || Math.abs(lastRightWristX - rightWrist.x) > 0.08) {
       makeMusic();
       setSilenceBackgroundTimeout();
-
+      document.querySelector("h3").style.visibility='hidden';
       counter1 += 0.1;
       handleIncrement();
 
