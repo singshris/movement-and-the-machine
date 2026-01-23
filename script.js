@@ -287,13 +287,23 @@ function handleIncrement() {
 function makeWords() {
   const currentWord = poemContent[Math.floor(counter)];
   // Check if the current word is different from the last added word
+  const newWord = document.createElement("span");
   if (currentWord !== lastAddedWord) {
-    const newWord = document.createElement("span");
     newWord.classList.add("fade-in");
     newWord.innerHTML = currentWord + "<br>";
 
     poem.appendChild(newWord);
     lastAddedWord = currentWord; // Update last added word
+  }
+  if (currentWord == "the music that moves you") {
+    const restartEx = document.createElement("button");
+    restartEx.textContent = "restart this experience";
+    restartEx.classList.add("reload-button");
+    restartEx.classList.add("fade-in")
+    poem.appendChild(restartEx);
+    restartEx.onclick = () => {
+      window.location.reload();
+    };
   }
 }
 
