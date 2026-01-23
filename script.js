@@ -234,7 +234,6 @@ function mapToTone(results) {
     if (Math.abs(lastLeftWristX - leftWrist.x) > 0.08 || Math.abs(lastRightWristX - rightWrist.x) > 0.08) {
       makeMusic();
       setSilenceBackgroundTimeout();
-      document.querySelector("h3").style.visibility='hidden';
       counter1 += 0.1;
       handleIncrement();
 
@@ -244,8 +243,10 @@ function mapToTone(results) {
   }
   //check wrist height
   if ((leftWrist.y && rightWrist.y) * canvas.height < 150) {
+    console.log(leftWrist.y * canvas.height, rightWrist.y * canvas.height);
     if (Math.abs(lastLeftWristY - leftWrist.y) > 0.08 || Math.abs(lastRightWristY - rightWrist.y) > 0.08) {
       changeKey();
+      document.querySelector("h3").style.visibility='hidden';
       // currentKey = (keyToPitch[Math.floor(Math.random()*keyToPitch.length)])
       counter += 0.8;
       if (Math.abs(counter - Math.round(counter)) < 0.9 && Math.floor(counter) < poemContent.length) {
@@ -257,6 +258,8 @@ function mapToTone(results) {
     lastRightWristY = rightWrist.y;
   }
   // applyPulseEffect(leftWrist, rightWrist);
+
+  
 }
 
 
