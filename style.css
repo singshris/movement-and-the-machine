@@ -101,6 +101,7 @@ button {
   background: none;
   border: none;
   text-decoration: underline;
+  mix-blend-mode: exclusion;
 }
 
 #reloader{
