@@ -20,11 +20,11 @@ body,
 main {
   width: 100vw;
   height: 100vh;
-  overflow-y: scroll;
+  overflow:hidden;
   display: flex;
-  justify-content: center;
-  gap: 2.4rem;
   flex-direction: column;
+  justify-content: center;
+  gap: 1.2rem;
   align-items: center;
 }
 
@@ -34,6 +34,7 @@ main {
   justify-content: center;
   align-items: center;
   gap: 10px;
+  margin-bottom: 0px;
 }
 
 h1, h3 {
@@ -101,7 +102,7 @@ button {
   background: none;
   border: none;
   text-decoration: underline;
-  mix-blend-mode: exclusion;
+  mix-blend-mode: hard-light;
 }
 
 #reloader{
